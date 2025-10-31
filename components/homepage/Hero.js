@@ -87,9 +87,9 @@ export default function Hero() {
               <Image
                 src="/heroSection/img.png"
                 alt="Beauty model"
-                width={600}
-                height={750}
-                className="w-[600px] h-[750px] ml-auto rounded-full object-cover object-[center_50%]"
+                width={700}
+                height={900}
+                className="w-[700px] h-[900px] ml-auto rounded-full object-cover object-[center_50%]"
                 priority
               />
             </div>
