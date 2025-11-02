@@ -1,47 +1,26 @@
 "use client";
 
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
+import { Star } from "lucide-react";
 
 export default function Hero() {
   return (
-    <div className="h-screen bg-gradient-to-br from-[#8B8378] via-[#B5A590] to-[#C9B5A0] relative overflow-hidden flex items-center">
-      <div className="absolute bottom-0 left-0 right-0 h-24 lg:h-32">
-        <svg
-          className="w-full h-full"
-          viewBox="0 0 1920 200"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0,100 Q480,0 960,80 T1920,100 L1920,200 L0,200 Z"
-            fill="#6B5D4F"
-            opacity="0.8"
-          />
-        </svg>
-      </div>
+    <div className="h-screen bg-gradient-to-br from-[#9C9789] to-[#ECDFC9] relative overflow-visible flex items-center">
+      {/* Bottom decorative moved to next section to avoid repetition */}
 
-      <div className="absolute bottom-0 left-0 right-0 h-16 lg:h-20">
-        <svg
-          className="w-full h-full"
-          viewBox="0 0 1920 150"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0,80 Q480,20 960,60 T1920,80 L1920,150 L0,150 Z"
-            fill="#5A4D3F"
-            opacity="0.9"
-          />
-        </svg>
-      </div>
-
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          <div className="text-white space-y-4 lg:space-y-6">
-            <div className="flex items-start gap-3">
-              <Sparkles
-                className="w-6 h-6 lg:w-8 lg:h-8 text-white mt-1"
+      <div className="relative z-30 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
+          {/* Left side - Content (45% width) */}
+          <div className="text-white space-y-4 lg:space-y-6 lg:w-[45%] lg:flex-shrink-0">
+            {/* Star icon and label */}
+            <div className="flex items-center gap-3">
+              <Star
+                className="w-8 h-8 text-white"
                 fill="white"
               />
+              <span className="text-xs lg:text-sm tracking-[0.2em] text-white/90 uppercase">
+                RECONSTRUCTIVE SURGERY
+              </span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-serif leading-tight">
@@ -56,23 +35,27 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 lg:gap-4 pt-2">
-              <button className="px-6 lg:px-8 py-3 lg:py-4 bg-white/20 backdrop-blur-sm text-white border-2 border-white/30 hover:bg-white/30 transition-all duration-300 uppercase tracking-wider font-medium text-sm lg:text-base">
+              <button className="px-8 lg:px-10 py-3 lg:py-4 bg-[#C4B5A8] hover:bg-[#B5A699] text-white transition-all duration-300 uppercase tracking-wider font-medium text-sm lg:text-base">
                 Book Appointment
               </button>
-              <button className="px-6 lg:px-8 py-3 lg:py-4 bg-transparent text-blue-400 border-2 border-blue-400 hover:bg-blue-400/10 transition-all duration-300 uppercase tracking-wider font-medium text-sm lg:text-base">
+              <button className="px-8 lg:px-10 py-3 lg:py-4 bg-transparent text-[#4A90E2] border border-[#4A90E2] hover:bg-[#4A90E2]/10 transition-all duration-300 uppercase tracking-wider font-medium text-sm lg:text-base rounded-none">
                 Meet Doctor
               </button>
             </div>
 
-            <div className="flex gap-3 pt-4 lg:pt-6">
-              <button className="w-3 h-3 rounded-full bg-white"></button>
-              <button className="w-3 h-3 rounded-full bg-white/40 hover:bg-white/60 transition-all"></button>
-              <button className="w-3 h-3 rounded-full bg-white/40 hover:bg-white/60 transition-all"></button>
-            </div>
+            {/* Pagination dots */}
+           <div className="flex gap-2 pt-4 lg:pt-6 justify-center sm:justify-start">
+  <button className="w-2.5 h-2.5 rounded-full bg-white"></button>
+  <button className="w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white/70 transition-all"></button>
+  <button className="w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white/70 transition-all"></button>
+</div>
+
           </div>
 
-          <div className="relative flex items-center justify-center lg:justify-end">
-            <div className="absolute -right-24 top-1/2 -translate-y-1/2 w-[700px] h-[700px] z-10">
+          {/* Right side - Image (55% width - bigger than left) */}
+          <div className="relative flex items-center justify-center lg:justify-end lg:w-[55%] lg:flex-shrink-0 h-full">
+            {/* Decorative circle image */}
+            <div className="absolute -right-24 top-1/2 -translate-y-1/2 w-[700px] h-[700px] z-[1]">
               <Image
                 src="/heroSection/circle.png"
                 alt="Background Circle"
@@ -82,14 +65,15 @@ export default function Hero() {
                 priority
               />
             </div>
-
-            <div className="relative z-20">
+            
+            {/* Girl image - overlaps circular background and dips slightly into the next section */}
+            <div className="relative z-[4] w-full bottom-13 right-7">
               <Image
                 src="/heroSection/img.png"
                 alt="Beauty model"
-                width={700}
-                height={900}
-                className="w-[700px] h-[900px] ml-auto rounded-full object-cover object-[center_50%]"
+                width={1100}
+                height={1250}
+                className="w-[760px] h-[900px] lg:w-[1050px] lg:h-[1200px] object-cover object-center"
                 priority
               />
             </div>
