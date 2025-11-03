@@ -19,8 +19,19 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="z-[50]  bg-gradient-to-r from-[#8B8378]/95 to-[#B5A590]/95 backdrop-blur-md shadow-md border-b border-[#6B5D4F]/30">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <header className="relative z-[50]  ">
+      {/* Background Image - Same as HeroNew */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/bgimage/bg.png"
+          alt=""
+          fill
+          className="object-cover"
+          priority
+        />
+      </div>
+      
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex items-center h-24 lg:h-28">
           {/* Logo and Brand */}
           <div className="flex items-center flex-shrink-0 mr-12 lg:mr-16">
@@ -73,7 +84,7 @@ export default function Navbar() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="lg:hidden border-t border-white/20 bg-gradient-to-b from-[#8B8378] to-[#9A8B7E]">
+          <div className="lg:hidden border-t border-white/20 bg-[#6D371B]">
             <nav className="py-6 space-y-1">
               {navItems.map((item) => (
                 <Link

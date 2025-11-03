@@ -38,8 +38,12 @@ export default function OurSpecialistDoctors() {
 
                 {/* Static arrows */}
                 <div className="absolute left-1/2 transform -translate-x-1/2 bottom-6 flex gap-3 z-10">
-                  <button className="w-12 h-10 bg-white text-black/80 rounded-md flex items-center justify-center shadow">◀</button>
-                  <button className="w-12 h-10 bg-white text-black/80 rounded-md flex items-center justify-center shadow">▶</button>
+                  <button className="w-12 h-10 bg-white text-black/80 rounded-md flex items-center justify-center shadow hover:bg-gray-100 transition-colors">
+                    <Image src="/svg/Arrow 1.svg" alt="Previous" width={20} height={20} className="object-contain" />
+                  </button>
+                  <button className="w-12 h-10 bg-white text-black/80 rounded-md flex items-center justify-center shadow hover:bg-gray-100 transition-colors">
+                    <Image src="/svg/Arrow 1-1.svg" alt="Next" width={20} height={20} className="object-contain" />
+                  </button>
                 </div>
               </div>
             </div>

@@ -12,12 +12,12 @@ export default function TestimonialHero() {
   ];
 
   return (
-    <section className="relative min-h-[110vh] lg:min-h-[120vh] w-full overflow-hidden">
-      {/* Main background - stops before top and bottom brushstrokes */}
-      <div className="absolute inset-0 top-[80px] sm:top-[100px] md:top-[120px] bottom-[80px] sm:bottom-[100px] md:bottom-[120px] bg-[#D97F70] z-0"></div>
+    <section className="relative min-h-screen w-full overflow-hidden">
+      {/* Main background - coral/salmon color */}
+      <div className="absolute inset-0 top-[60px] sm:top-[80px] md:top-[100px] bottom-[60px] sm:bottom-[80px] md:bottom-[100px] bg-[#D97F70] z-0"></div>
       
       {/* Brushstroke texture at top */}
-      <div className="absolute top-0 left-0 right-0 h-[80px] sm:h-[100px] md:h-[120px] pointer-events-none z-[5]">
+      <div className="absolute top-0 left-0 right-0 h-[60px] sm:h-[80px] md:h-[100px] pointer-events-none z-[5]">
         <Image
           src="/bgimage/bg5-cut.png"
           alt=""
@@ -27,7 +27,7 @@ export default function TestimonialHero() {
       </div>
 
       {/* Brushstroke texture at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-[80px] sm:h-[100px] md:h-[120px] pointer-events-none z-[5]">
+      <div className="absolute bottom-0 left-0 right-0 h-[60px] sm:h-[80px] md:h-[100px] pointer-events-none z-[5]">
         <Image
           src="/bgimage/bg5-cut2.png"
           alt=""
@@ -36,26 +36,27 @@ export default function TestimonialHero() {
         />
       </div>
 
-      <div className="relative z-[50] h-full flex items-end pb-8 sm:pb-12 md:pb-16 lg:pb-20">
-        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-end">
+      {/* Main Content Container */}
+      <div className="relative z-10 min-h-screen flex items-center py-12 sm:py-16 lg:py-20 overflow-hidden">
+        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-11">
+          <div className="grid grid-cols-1  lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 items-center overflow-visible">
             
-            {/* Left Content - Testimonial Card */}
-            <div className="space-y-4 lg:space-y-5 w-full">
-              {/* Heading */}
-              <div className="space-y-2 sm:space-y-3">
-                <h1 className="text-white text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-serif leading-tight">
+            {/* Left Content - Heading & Testimonial Card */}
+            <div className="space-y-4 sm:space-y-5  lg:space-y-6 w-full">
+              {/* Heading Section */}
+              <div className="space-y-2 sm:space-y-3  mb-6 sm:mb-8">
+                <h1 className="text-white text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-serif leading-tight font-normal">
                   See what our clients say!
                 </h1>
-                <p className="text-white/90 text-xs sm:text-sm lg:text-base leading-relaxed max-w-md">
+                <p className="text-white/90 text-sm sm:text-base lg:text-lg leading-relaxed max-w-lg">
                   Hear directly from those who have experienced our services firsthand. Our clients' stories and testimonials reflect the exceptional care
                 </p>
               </div>
 
               {/* Testimonial Card */}
-              <div className="bg-[#FAF5F2] rounded-br-[32px] rounded-tl-[32px] p-4 sm:p-5 lg:p-6 shadow-xl w-full max-w-[580px] lg:max-w-[620px] relative z-20">
+              <div className="bg-[#F5E8E0] rounded-tl-[80px] sm:rounded-tl-[100px] lg:rounded-tl-[120px] p-5 sm:p-6 lg:p-8 shadow-2xl w-full max-w-[560px] lg:max-w-[940px] xl:max-w-[920px]">
                 {/* Video Thumbnail */}
-                <div className="relative w-full aspect-video rounded-br-[24px] rounded-tl-[24px] overflow-hidden mb-3 sm:mb-4 group cursor-pointer">
+                <div className="relative w-full aspect-video rounded-tl-[60px] sm:rounded-tl-[80px] lg:rounded-tl-[90px] overflow-hidden mb-4 sm:mb-5 lg:mb-6 group cursor-pointer">
                   <Image
                     src="/review/video.png"
                     alt="Rhinoplasty Journey"
@@ -64,39 +65,41 @@ export default function TestimonialHero() {
                   />
                   {/* Play Button Overlay */}
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="  rounded-full  flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                      <Image
-                        src="/svg/play.svg"
-                        alt="Play"
-                        width={56}
-                        height={56}
-                        className="ml-1 object-cover"
-                      />
+                    <div className="bg-white w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 rounded-full flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                      <svg 
+                        width="32" 
+                        height="32" 
+                        viewBox="0 0 24 24" 
+                        fill="none"
+                        className="ml-1"
+                      >
+                        <path d="M8 5v14l11-7z" fill="#D97F70" />
+                      </svg>
                     </div>
                   </div>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg sm:text-xl lg:text-2xl font-serif text-[#2E211C] mb-2 sm:mb-3">
+                <h3 className="text-xl sm:text-2xl lg:text-3xl font-serif text-[#2E211C] mb-2 sm:mb-3 font-bold">
                   Rhinoplasty Journey
                 </h3>
 
                 {/* Description */}
-                <p className="text-[#6B5D4F] text-xs sm:text-sm leading-relaxed mb-2 sm:mb-3">
+                <p className="text-[#6B5D4F] text-sm sm:text-base leading-relaxed mb-3 sm:mb-4">
                   Undergoing rhinoplasty was a life-changing experience for me. The procedure was smooth, and the results exceeded my expectations
                 </p>
 
                 {/* Author */}
-                <p className="text-[#2E211C] font-semibold text-sm mb-3 sm:mb-4">
+                <p className="text-[#2E211C] font-semibold text-sm sm:text-base mb-4 sm:mb-5">
                   - Michael Steven
                 </p>
 
                 {/* Avatar Row */}
-                <div className="flex items-center -space-x-2">
+                <div className="flex items-center -space-x-2 sm:-space-x-3">
                   {avatars.map((avatar, index) => (
                     <div
                       key={index}
-                      className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-white overflow-hidden"
+                      className="relative w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full border-2 sm:border-3 border-white overflow-hidden shadow-md"
                     >
                       <Image
                         src={avatar}
@@ -110,37 +113,40 @@ export default function TestimonialHero() {
               </div>
             </div>
 
-            {/* Right Side - Hand with Daisies */}
-            <div className="relative h-[550px] sm:h-[620px] lg:h-[720px] xl:h-[780px] flex items-center justify-end z-[100] overflow-visible lg:-mr-16 xl:-mr-36 -mb-8 sm:-mb-10 lg:-mb-20">
-              {/* Hand with flowers */}
-              <div className="relative w-full border lg:w-[108%] xl:w-[79%] h-full z-[100]">
-                <Image
-                  src="/review/hand-1.png"
-                  alt="Hand holding white daisies"
-                  fill
-                  className="object-cover overflow-visible object-right-bottom"
-                  priority
-                />
+            {/* Right Side - Hand with Daisies Image */}
+            <div className="relative h-[500px] sm:h-[600px] lg:h-[700px] xl:h-[700px] flex items-center justify-end overflow-visible">
+              {/* Hand with flowers - large, extends beyond boundaries, shifted far right and top */}
+              <div className="absolute -top-[25%] sm:-top-[30%] lg:-top-[35%] bottom-[5%] sm:bottom-[8%] lg:bottom-[-15%] -right-[20%] sm:-right-[30%] lg:-right-[40%] xl:-right-[30%] w-[140%] sm:w-[150%] lg:w-[160%] xl:w-[180%] z-[60]">
+                <div className="relative w-full h-full">
+                  <Image
+                    src="/review/hand-1.png"
+                    alt="Hand holding white daisies"
+                    fill
+                    className="object-contain object-right-bottom"
+                    priority
+                    unoptimized
+                  />
+                </div>
               </div>
 
-              {/* RealSelf Button - Bottom Right */}
-              <div className="absolute bottom-6 right-4 sm:bottom-8 sm:right-6 lg:bottom-12 lg:right-8 z-[200]">
-                <button className="bg-[#6B4E3D] text-white px-6 sm:px-8 lg:px-12 py-3 sm:py-4 lg:py-5 rounded-lg shadow-2xl hover:bg-[#5A3E2D] transition-all duration-300 group min-w-[160px] sm:min-w-[200px] lg:min-w-[240px]">
+              {/* Floating Petals - Decorative Elements */}
+            
+
+              {/* RealSelf Badge - Bottom Right, overlapping hand */}
+              <div className="absolute bottom-9 right-2 sm:bottom-6 sm:right-4 lg:bottom-19 lg:right-6 xl:bottom-[-19] xl:right-[-37] z-[70]">
+                <div className=" text-white px-8 sm:px-12 lg:px-10 xl:px-20 py-4 sm:py-5 lg:py-6 xl:py-4  shadow-2xl bg-[#5A3E2D] transition-all duration-300 cursor-pointer min-w-[180px] sm:min-w-[220px] lg:min-w-[280px] xl:min-w-[320px]">
                   <div className="flex flex-col items-center">
-                    <span className="text-lg sm:text-xl lg:text-2xl xl:text-3xl font-bold mb-0.5">realself.</span>
-                    <span className="text-[10px] sm:text-xs lg:text-sm underline group-hover:no-underline transition-all">
+                    <span className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold mb-0.5 sm:mb-1 tracking-tight">realself.</span>
+                    <span className="text-[10px] sm:text-xs lg:text-sm text-[#E8D5C4] underline hover:text-white transition-colors">
                       View Testimonial
                     </span>
                   </div>
-                </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      {/* Add floating animations */}
-   
     </section>
   );
 }

@@ -55,13 +55,24 @@ export default function InsightsSection() {
 
   return (
     <section className="relative bg-[#EDEDED] py-16 md:py-20 lg:py-22 overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/bgimage/bg6.jpg"
+          alt=""
+          fill
+          className="object-cover opacity-20"
+          quality={90}
+        />
+      </div>
+
       {/* Decorative leaves */}
-      <div className="absolute left-0 top-20 w-[180px] h-[300px] opacity-30 pointer-events-none">
+      {/* <div className="absolute left-0 top-20 w-[180px] h-[300px] opacity-30 pointer-events-none z-[5]">
         <Image src="/insights/leaf-left.png" alt="" fill className="object-contain" />
       </div>
-      <div className="absolute right-0 top-20 w-[180px] h-[300px] opacity-30 pointer-events-none">
+      <div className="absolute right-0 top-20 w-[180px] h-[300px] opacity-30 pointer-events-none z-[5]">
         <Image src="/insights/leaf-right.png" alt="" fill className="object-contain" />
-      </div>
+      </div> */}
 
       <div className="max-w-12/12 mx-auto relative z-10">
         {/* Header */}

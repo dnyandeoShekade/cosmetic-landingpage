@@ -1,85 +1,200 @@
 "use client";
 
+import { useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
-import { Star } from "lucide-react";
+import { FaBars, FaTimes } from "react-icons/fa";
 
 export default function Hero() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const navItems = [
+    { label: "Home", href: "#" },
+    { label: "About", href: "#" },
+    { label: "Services", href: "#" },
+    { label: "Testimonials", href: "#" },
+    { label: "Gallery", href: "#" },
+    { label: "Plan Your Surgery", href: "#" },
+    { label: "Blogs", href: "#" },
+  ];
+
   return (
-    <div className="h-screen bg-gradient-to-br from-[#9C9789] to-[#ECDFC9] relative overflow-visible flex items-center">
-      {/* Bottom decorative moved to next section to avoid repetition */}
+    <section className="relative min-h-screen w-full overflow-visible bg-[#6D371B]">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/bgimage/bg.png"
+          alt=""
+          fill
+          className="object-cover"
+          priority
+        />
+      </div>
 
-      <div className="relative z-30 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
-          {/* Left side - Content (45% width) */}
-          <div className="text-white space-y-4 lg:space-y-6 lg:w-[45%] lg:flex-shrink-0">
-            {/* Star icon and label */}
-            <div className="flex items-center gap-3">
-              <Star
-                className="w-8 h-8 text-white"
-                fill="white"
-              />
-              <span className="text-xs lg:text-sm tracking-[0.2em] text-white/90 uppercase">
-                RECONSTRUCTIVE SURGERY
-              </span>
+      {/* Navbar */}
+      <header className="relative z-50">
+        <div className="relative z-10 max-w-11/12 mx-auto px-6 lg:px-8">
+          <div className="flex items-center h-24 lg:h-28">
+            {/* Logo and Brand */}
+            <div className="flex items-center flex-shrink-0 mr-12 lg:mr-16">
+              {/* Logo with proper sizing */}
+              <div className="w-[220px] h-[80px] lg:w-[280px] lg:h-[100px] flex items-center justify-start">
+                <Image
+                  src="/logo/logo.svg"
+                  alt="Centre for Cosmetic & Reconstructive Surgery Logo"
+                  width={280}
+                  height={160}
+                  className="object-contain"
+                  priority
+                />
+              </div>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-serif leading-tight">
-              Trust the hands of experience
-            </h1>
+            {/* Desktop Navigation */}
+            <nav className="hidden lg:flex items-center space-x-8 xl:space-x-10 flex-1 justify-center">
+              {navItems.map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={`relative text-white hover:text-white/80 font-medium text-base transition-all duration-300 whitespace-nowrap group ${
+                    item.label === "Home" ? "after:w-full" : ""
+                  }`}
+                >
+                  {item.label}
+                  {/* Underline effect */}
+                  <span className="absolute left-0 bottom-[-8px] h-[2px] bg-white transition-all duration-300 group-hover:w-full w-0"></span>
+                </Link>
+              ))}
+            </nav>
 
-            <p className="text-base lg:text-lg text-white/90 max-w-xl leading-relaxed">
-              Where excellence blends with experience, we undertake all sorts of
-              cosmetic surgeries to make a better you. While meeting with
-              national care standards for positive results and patient
-              satisfaction.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-3 lg:gap-4 pt-2">
-              <button className="px-8 lg:px-10 py-3 lg:py-4 bg-[#C4B5A8] hover:bg-[#B5A699] text-white transition-all duration-300 uppercase tracking-wider font-medium text-sm lg:text-base">
-                Book Appointment
-              </button>
-              <button className="px-8 lg:px-10 py-3 lg:py-4 bg-transparent text-[#4A90E2] border border-[#4A90E2] hover:bg-[#4A90E2]/10 transition-all duration-300 uppercase tracking-wider font-medium text-sm lg:text-base rounded-none">
-                Meet Doctor
+            {/* Desktop Contact Button */}
+            <div className="hidden lg:block ml-12 lg:ml-16">
+              <button className="rounded-none border border-white text-white hover:bg-white/10 px-6 py-2.5 text-base font-medium transition-all duration-300 tracking-wide">
+                Contact
               </button>
             </div>
 
-            {/* Pagination dots */}
-           <div className="flex gap-2 pt-4 lg:pt-6 justify-center sm:justify-start">
-  <button className="w-2.5 h-2.5 rounded-full bg-white"></button>
-  <button className="w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white/70 transition-all"></button>
-  <button className="w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white/70 transition-all"></button>
-</div>
-
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="lg:hidden p-3 rounded-md text-white hover:bg-white/20 transition-colors ml-auto"
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
+            </button>
           </div>
 
-          {/* Right side - Image (55% width - bigger than left) */}
-          <div className="relative flex items-center justify-center lg:justify-end lg:w-[55%] lg:flex-shrink-0 h-full">
-            {/* Decorative circle image */}
-            <div className="absolute -right-24 top-1/2 -translate-y-1/2 w-[700px] h-[700px] z-[1]">
-              <Image
-                src="/heroSection/circle.png"
-                alt="Background Circle"
-                width={700}
-                height={700}
-                className="w-full h-full object-contain opacity-80"
-                priority
-              />
+          {/* Mobile Navigation */}
+          {isOpen && (
+            <div className="lg:hidden border-t border-white/20 bg-[#6D371B]/95 backdrop-blur-sm">
+              <nav className="py-6 space-y-1">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="block px-6 py-3 text-white hover:bg-white/20 hover:text-white/90 font-medium text-base transition-all duration-200 border-l-4 border-transparent hover:border-white"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+                <div className="px-6 pt-4">
+                  <button className="w-full border-2 border-white text-white hover:bg-white/20 backdrop-blur-sm py-2.5 text-base font-medium transition-all duration-300 tracking-wide">
+                    Contact
+                  </button>
+                </div>
+              </nav>
             </div>
-            
-            {/* Girl image - overlaps circular background and dips slightly into the next section */}
-            <div className="relative z-[4] w-full bottom-13 right-7">
-              <Image
-                src="/heroSection/img.png"
-                alt="Beauty model"
-                width={1100}
-                height={1250}
-                className="w-[760px] h-[900px] lg:w-[1050px] lg:h-[1200px] object-cover object-center"
-                priority
-              />
+          )}
+        </div>
+      </header>
+
+      {/* Hero Content */}
+      <div className="relative z-10 flex items-center" style={{ minHeight: 'calc(100vh - 7rem)' }}>
+        <div className="w-full max-w-[1400px] mx-auto px-6 md:px-12 pb-20 md:pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Left Content */}
+            <div className="space-y-8 lg:pr-8">
+              {/* Sparkle Icon */}
+              <div className="flex items-start">
+                <div className="relative w-10 h-10 md:w-12 md:h-12">
+                  <Image
+                    src="/svg/sparkle.svg"
+                    alt=""
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+              </div>
+
+              {/* Main Heading */}
+              <h1 className="text-white font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-tight font-normal">
+                Trust the hands of experience
+              </h1>
+
+              {/* Description */}
+              <p className="text-white/90 text-base md:text-lg leading-relaxed max-w-xl">
+                Where excellence blends with experience, we undertake all sorts
+                of cosmetic surgeries to make a better you. While meeting with
+                national care standards for positive results and patient
+                satisfaction.
+              </p>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                <button className="px-8 py-4 bg-white/20 backdrop-blur-sm text-white font-medium text-sm md:text-base tracking-wide hover:bg-white/30 transition-all duration-300 border border-white/30">
+                  BOOK APPOINTMENT
+                </button>
+                <button className="px-8 py-4 bg-transparent text-white font-medium text-sm md:text-base tracking-wide border-2 border-blue-400 hover:bg-blue-400/10 transition-all duration-300">
+                  MEET DOCTOR
+                </button>
+              </div>
+
+              {/* Carousel Dots - Positioned to align with button center */}
+              <div className="flex gap-2 pt-6 justify-center sm:justify-start sm:pl-52 mb-8">
+                <div className="w-2 h-2 rounded-full bg-white"></div>
+                <div className="w-2 h-2 rounded-full bg-white/40"></div>
+                <div className="w-2 h-2 rounded-full bg-white/40"></div>
+              </div>
+            </div>
+
+            {/* Right Side - Woman Image in Circle */}
+            <div className="relative h-[500px] sm:h-[600px] lg:h-[700px] flex items-center justify-center lg:justify-end">
+              {/* Circular background */}
+              <div className="absolute overflow-hidden right-0 left-[-15%] top-2/3 -translate-y-1/2 w-[400px] h-[400px] sm:w-[500px] sm:h-[500px] lg:w-[800px] lg:h-[800px] z-[1]">
+                <Image
+                  src="/heroSection/circle.png"
+                  alt=""
+                  fill
+                  className="object-contain"
+                />
+              </div>
+
+              {/* Woman Image - appears behind brush stroke at bottom */}
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[420px] h-[580px] sm:w-[520px] sm:h-[700px] lg:w-[920px] lg:h-[1220px] z-[2]">
+                <Image
+                  src="/heroSection/img.png"
+                  alt="Trust the hands of experience"
+                  fill
+                  className="object-cover object-center"
+                  priority
+                />
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+
+      {/* Brush stroke effect at bottom - overlaps woman image - Full width */}
+      {/* <div className="absolute overflow-visibal bg-[#6D371B] bottom-19 left-0 right-0 w-full h-[100px] sm:h-[250px] md:h-[300px] lg:h-[350px] xl:h-[200px] pointer-events-none z-10">
+        <Image
+          src="/bgimage/bg1-cut.png"
+          alt=""
+          fill
+          className="object-fill w-full h-full"
+          priority
+        />
+      </div> */}
+    </section>
   );
 }

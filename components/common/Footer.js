@@ -28,7 +28,7 @@ export default function Footer() {
     "Medical Treatment For Hairloss",
   ];
 
-  const cosmeticBreastSurgery2 = [
+  const bodyContouring = [
     "VASER Lipo",
     "BODYTite",
     "Morpheus Body",
@@ -124,10 +124,10 @@ export default function Footer() {
               {/* Body Contouring & Skin Tightening */}
               <div>
                 <h4 className="text-[#2E211C] font-semibold text-sm sm:text-[15px] mb-2 sm:mb-3">
-                  COSMETIC BREAST SURGERY
+                  BODY CONTOURING
                 </h4>
                 <ul className="space-y-1.5 sm:space-y-2 mb-4 sm:mb-6">
-                  {cosmeticBreastSurgery2.map((item, index) => (
+                  {bodyContouring.map((item, index) => (
                     <li key={index}>
                       <Link
                         href="#"
@@ -206,28 +206,11 @@ export default function Footer() {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-[#E5D5C8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
-            <p className="text-[#6B5D4F] text-xs sm:text-sm text-center sm:text-left">
-              © {new Date().getFullYear()} Cosmetic Surgery. All rights
-              reserved.
-            </p>
-            <div className="flex gap-4 sm:gap-6">
-              <Link
-                href="/privacy"
-                className="text-[#6B5D4F] text-xs sm:text-sm hover:text-[#8B5E49] transition-colors"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/terms"
-                className="text-[#6B5D4F] text-xs sm:text-sm hover:text-[#8B5E49] transition-colors"
-              >
-                Terms of Service
-              </Link>
-            </div>
-          </div>
+      <div className="bg-[#D97757] border-t border-[#C86647]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+          <p className="text-white text-sm sm:text-base text-center font-normal">
+            All Rights Reserved
+          </p>
         </div>
       </div>
     </footer>

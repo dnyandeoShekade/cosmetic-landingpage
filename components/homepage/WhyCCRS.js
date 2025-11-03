@@ -3,10 +3,19 @@ import React from "react";
 
 export default function WhyCCRS() {
   return (
-    <section className="bg-[#F5E6DD] text-gray-800 py-16 md:py-20 px-6 md:px-12 lg:px-20 relative -mt-16 md:-mt-20">
-      
+    <section className="bg-[#EDEDED] text-gray-800 py-16 md:py-20 px-6 md:px-12 lg:px-20 relative -mt-16 md:-mt-20">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/bgimage/bg4.jpg"
+          alt=""
+          fill
+          className="object-cover opacity-30"
+          quality={90}
+        />
+      </div>
 
-      <div className="max-w-[1180px] mx-auto relative ">
+      <div className="max-w-[1180px] mx-auto relative z-10">
         {/* Header */}
         <header className="text-center mb-8 md:mb-12 mt-12">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-semibold text-gray-900">

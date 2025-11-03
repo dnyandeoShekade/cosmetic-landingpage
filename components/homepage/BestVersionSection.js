@@ -6,7 +6,6 @@ import Image from "next/image";
 // Use images from the public folder via string paths to avoid import issues
 const bg4 = "/bgimage/bg4.jpg";
 const serviceImg = "/services/service-img.png";
-const servicesImg = "/services/services.png";
 const circleContact = "/services/circle-contact.png";
 const arrow = "/svg/arrow.svg";
 
@@ -15,29 +14,29 @@ export default function BestVersionSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const services = [
-    {
-      id: 1,
-      title: "Rhinoplasty",
-      description: "Achieve the perfect balance with rhinoplasty",
-      image: serviceImg,
-    },
+    // {
+    //   id: 1,
+    //   title: "Rhinoplasty",
+    //   description: "Achieve the perfect balance with rhinoplasty",
+    //   image: "/services/service-img.png",
+    // },
     {
       id: 2,
       title: "Dimple Creation",
       description: "Achieve the perfect balance with rhinoplasty",
-      image: serviceImg,
+      image: "/services/services-1.png",
     },
     {
       id: 3,
       title: "Rhinoplasty",
       description: "Achieve the perfect balance with rhinoplasty",
-      image: serviceImg,
+      image: "/services/services-2.png",
     },
     {
       id: 4,
       title: "Dimple Creation",
       description: "Achieve the perfect balance with rhinoplasty",
-      image: serviceImg,
+      image: "/services/services.png",
     },
   ];
 
@@ -81,9 +80,9 @@ export default function BestVersionSection() {
                 <Image
                   src={circleContact}
                   alt="decorative circle"
-                  className="absolute -left-20 md:-left-24 lg:-left-28 xl:-left-32 top-1/2 -translate-y-1/2 blur-sm z-0 scale-[2.5]"
-                  width={900}
-                  height={900}
+                  className="absolute -left-20 md:-left-24 lg:-left-28 xl:-left-32 bottom-0 translate-y-1/2 blur-sm z-0 scale-[2.5]"
+                  width={500}
+                  height={500}
                 />
 
                 {/* Girl image */}
@@ -104,84 +103,96 @@ export default function BestVersionSection() {
             </div>
 
             {/* Right side content */}
-            <div className="relative lg:-ml-[90px] border xl:-ml-[100px] 2xl:-ml-[120px] mb-50 z-30 lg:pl-12 xl:pl-16">
+            <div className="relative lg:-ml-[90px] xl:-ml-[100px] 2xl:-ml-[120px] mb-50 z-30 lg:pl-12 xl:pl-16">
               {/* Heading */}
-              <div className="mt-1 mb-6 relative z-40">
-                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-serif text-[#4a3728] leading-[1.15]">
-                  Let&apos;s make your best version
+              <div className="mt-1 mb-8 md:mb-10 relative z-40">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-serif text-[#4a3728] leading-[1.15] tracking-tight">
+                  Let&apos;s make your{" "}
+                  <span className="relative">
+                    best version
+                    <div className="absolute bottom-2 left-0 w-full h-2 bg-[#d4c5b8] opacity-30 -z-10 transform -rotate-1"></div>
+                  </span>
                 </h2>
               </div>
 
-              <div className="-mt-1 md:mt-3 relative z-40">
-                <p className="text-sm sm:text-base md:text-lg lg:text-xl text-[#4a3728] font-sans font-normal leading-relaxed">
+              <div className="relative z-40">
+                <p className="text-sm sm:text-base md:text-lg lg:text-xl text-[#4a3728] font-sans font-normal leading-relaxed max-w-2xl">
                   Transforming lives with expert plastic surgery services
                 </p>
               </div>
 
               {/* Service cards */}
-              <div className="relative mb-6 lg:mt-4 xl:mt-6 2xl:mt-8 z-20">
+              <div className="relative mb-6 lg:mt-8 xl:mt-10 2xl:mt-12 z-20">
                 <div
                   ref={scrollContainerRef}
                   className="flex gap-4 md:gap-5 lg:gap-6 overflow-x-auto pb-4 scroll-smooth scrollbar-hide [scrollbar-width:none] [-ms-overflow-style:none]"
                 >
-                  {services.map((service) => (
-                    <div
-                      key={service.id}
-                      className="relative shrink-0 w-72 sm:w-[300px] md:w-[320px] lg:w-[360px] xl:w-[400px] bg-[#d4c5b8] overflow-hidden group transition-all duration-300 hover:shadow-xl rounded-[24px_0_24px_0] hover:scale-[1.02]"
-                    >
-                      {/* Card image */}
-                      <div className="relative h-[120px] sm:h-[140px] md:h-40 lg:h-[180px] xl:h-[200px] p-2 md:p-3 overflow-hidden rounded-[24px_0_0_0]">
-                        <Image
-                          src={servicesImg}
-                          alt={service.title}
-                          className="object-cover object-center group-hover:scale-105 transition-transform duration-300 rounded-[24px_0_0_0]"
-                          fill
-                        />
-                      </div>
-
-                      {/* Card content */}
-                      <div className="relative bg-[#d4c5b8] flex flex-col">
-                        <div className="p-3 md:p-4 lg:p-5 flex flex-col flex-1">
-                          <h3 className="text-sm sm:text-base md:text-base lg:text-lg font-serif font-bold text-[#4a3728] mb-2">
-                            {service.title}
-                          </h3>
-                          <p className="text-xs md:text-xs lg:text-sm text-[#4a3728] font-sans font-normal leading-relaxed">
-                            {service.description}
-                          </p>
-                        </div>
-
-                        {/* Action button */}
-                        <div className="flex justify-end px-3 md:px-4 lg:px-5 pb-3 md:pb-4 lg:pb-5 pt-1">
-                          <button className="w-10 h-10 md:w-11 md:h-11 lg:w-12 lg:h-12 rounded-full bg-[#4a3728] hover:bg-[#3d2e22] transition-colors duration-300 flex items-center justify-center shadow-lg">
+                  {services.map((service) => {
+                    return (
+                      <div
+                        key={service.id}
+                        className="relative shrink-0 w-[280px] sm:w-[300px] md:w-[320px] lg:w-[340px] xl:w-[360px] bg-[#be9987] overflow-hidden group transition-all duration-300 hover:shadow-lg rounded-[32px_0_32px_0] border border-[#E5DCD7]"
+                      >
+                        {/* Card image with background */}
+                        <div className="relative p-3 bg-[#be9987]">
+                          <div className="relative h-[180px] sm:h-[200px] md:h-[220px] lg:h-[240px] xl:h-[260px] overflow-hidden rounded-[24px_0_24px_0] shadow-sm">
                             <Image
-                              src={arrow}
-                              alt="Arrow"
-                              width={24}
-                              height={24}
+                              src={service.image}
+                              alt={service.title}
+                              className="object-cover object-center group-hover:scale-105 transition-transform duration-500 w-full h-full"
+                              fill
+                              sizes="(max-width: 768px) 280px, (max-width: 1024px) 320px, 360px"
+                              priority
                             />
-                          </button>
+                          </div>
+                        </div>
+
+                        {/* Card content */}
+                        <div className="relative bg-[#be9987] px-6 py-5">
+                          <div className="flex flex-col">
+                            <h3 className="text-lg font-serif font-semibold text-white mb-2">
+                              {service.title}
+                            </h3>
+                            <p className="text-sm text-white font-sans font-normal leading-relaxed mb-8">
+                              {service.description}
+                            </p>
+                          </div>
+                          <div className="absolute bottom-5 right-6">
+                            <button
+                              className="w-10 h-10 flex items-center justify-center  rounded-full  transition-all duration-300 hover:scale-120 "
+                              aria-label={`View ${service.title} details`}
+                            >
+                              <Image 
+                                src="/svg/arrow.svg" 
+                                alt="View details" 
+                                width={40} 
+                                height={40} 
+                                className="transform  object-contain" 
+                              />
+                            </button>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
               {/* Navigation arrows */}
-              <div className="flex gap-4 md:gap-5 justify-start mt-6 md:mt-8">
+              <div className="flex gap-3 justify-start mt-8">
                 <button
                   onClick={scrollLeft}
-                  className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-white border-2 border-[#6b5d52] hover:bg-[#6b5d52] hover:text-white transition-all duration-300 flex items-center justify-center text-[#6b5d52] hover:scale-105 font-bold text-xl md:text-2xl shadow-md"
+                  className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-white hover:text-white transition-all duration-500 flex items-center justify-center text-[#6b5d52] hover:scale-105 hover:shadow-xl shadow-md"
                   aria-label="Scroll left"
                 >
-                  ←
+                  <Image src="/svg/Arrow 1.svg" alt="Previous" width={24} height={24} className="object-contain" />
                 </button>
                 <button
                   onClick={scrollRight}
-                  className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-white border-2 border-[#6b5d52] hover:bg-[#6b5d52] hover:text-white transition-all duration-300 flex items-center justify-center text-[#6b5d52] hover:scale-105 font-bold text-xl md:text-2xl shadow-md"
+                  className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-white hover:text-white transition-all duration-500 flex items-center justify-center text-[#6b5d52] hover:scale-105 hover:shadow-xl shadow-md"
                   aria-label="Scroll right"
                 >
-                  →
+                  <Image src="/svg/Arrow 1-1.svg" alt="Next" width={24} height={24} className="object-contain" />
                 </button>
               </div>
             </div>
