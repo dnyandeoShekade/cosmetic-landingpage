@@ -158,10 +158,10 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Right Side - Woman Image in Circle */}
-            <div className="relative h-[500px] sm:h-[600px] lg:h-[700px] flex items-center justify-center lg:justify-end">
+            {/* Right Side - Woman Image in Circle - Hidden on mobile */}
+            <div className="hidden md:relative md:flex md:h-[650px] lg:h-[700px] items-center justify-center lg:justify-end overflow-hidden lg:overflow-visible">
               {/* Circular background */}
-              <div className="absolute overflow-hidden right-0 left-[-15%] top-2/3 -translate-y-1/2 w-[400px] h-[400px] sm:w-[500px] sm:h-[500px] lg:w-[800px] lg:h-[800px] z-[1]">
+              <div className="absolute md:right-[10%] lg:right-0 left-[-15%] lg:left-[-15%] top-[65%] lg:top-2/3 -translate-y-1/2 w-[520px] h-[520px] lg:w-[800px] lg:h-[800px] z-[1]">
                 <Image
                   src="/heroSection/circle.png"
                   alt=""
@@ -171,7 +171,7 @@ export default function Hero() {
               </div>
 
               {/* Woman Image - appears behind brush stroke at bottom */}
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[420px] h-[580px] sm:w-[520px] sm:h-[700px] lg:w-[920px] lg:h-[1220px] z-[2]">
+              <div className="absolute md:right-[5%] lg:right-0 top-1/2 -translate-y-1/2 w-[540px] h-[730px] lg:w-[920px] lg:h-[1220px] z-[2]">
                 <Image
                   src="/heroSection/img.png"
                   alt="Trust the hands of experience"

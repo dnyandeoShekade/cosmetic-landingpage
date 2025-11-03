@@ -73,14 +73,14 @@ export default function BestVersionSection() {
       <div className="relative z-20 pt-16 md:pt-20 lg:pt-24 pb-20 px-4 md:px-8 lg:px-12 xl:px-16 2xl:px-20">
         <div className="max-w-[1600px] mx-auto">
           <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 xl:gap-16 items-center">
-            {/* Left side */}
-            <div className="relative w-full flex-shrink-0 lg:h-[650px] xl:h-[750px] 2xl:h-[850px] z-10">
-              <div className="relative w-[160%] h-[500px] md:h-[600px] lg:h-full -translate-x-4 md:-translate-x-6 lg:-translate-x-8 xl:-translate-x-12 overflow-visible">
+            {/* Left side - Hidden on mobile */}
+            <div className="hidden lg:block relative w-full flex-shrink-0 lg:h-[650px] xl:h-[750px] 2xl:h-[850px] z-10">
+              <div className="relative w-[160%] h-full -translate-x-8 xl:-translate-x-12 overflow-visible">
                 {/* Circle background */}
                 <Image
                   src={circleContact}
                   alt="decorative circle"
-                  className="absolute -left-20 md:-left-24 lg:-left-28 xl:-left-32 bottom-0 translate-y-1/2 blur-sm z-0 scale-[2.5]"
+                  className="absolute -left-28 xl:-left-32 bottom-0 translate-y-1/2 blur-sm z-0 scale-[2.5]"
                   width={500}
                   height={500}
                 />
@@ -90,7 +90,7 @@ export default function BestVersionSection() {
                   src={serviceImg}
                   alt="Service"
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 33vw"
+                  sizes="(max-width: 1200px) 60vw, 33vw"
                   className="relative z-30 object-cover rounded-lg"
                   priority
                   style={{
